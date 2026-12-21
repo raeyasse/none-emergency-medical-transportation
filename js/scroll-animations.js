@@ -17,6 +17,8 @@
   }
 
   function initScrollAnimations() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     prepareAnimations();
 
     if (!("IntersectionObserver" in window)) {

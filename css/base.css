@@ -7,6 +7,7 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--sticky-header-height) + var(--space-3));
 }
 
 body {
@@ -78,6 +79,7 @@ h3 {
 
 h1 {
   font-size: clamp(var(--font-size-2xl), 7vw, var(--font-size-3xl));
+  overflow-wrap: anywhere;
 }
 
 h2 {
@@ -110,8 +112,15 @@ main {
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 
+.skip-link:hover,
 .skip-link:focus {
+  color: var(--color-surface);
   transform: translateY(0);
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--color-surface);
+  outline-offset: -5px;
 }
 
 .sr-only {

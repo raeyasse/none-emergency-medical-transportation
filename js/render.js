@@ -199,7 +199,7 @@
     }
 
     if (action === "scrollIntoView") {
-      el("jotform-frame")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      el("jotform-frame")?.scrollIntoView({ behavior: "auto", block: "start" });
     }
   });
 

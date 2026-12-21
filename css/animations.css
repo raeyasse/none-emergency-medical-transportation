@@ -82,7 +82,27 @@
   transition-delay: 280ms;
 }
 
+/* Focused and linked content must remain readable and stationary. */
+.scroll-reveal:target,
+.scroll-reveal:has(:target),
+.scroll-reveal:focus-within,
+.service-card-reveal.scroll-reveal:focus-within,
+.hero-animate:focus-within {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-animate,
+  .scroll-reveal,
+  .service-card-reveal.scroll-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

@@ -33,7 +33,7 @@
 
 .top-bar-group {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
@@ -105,7 +105,7 @@
   height: 3.35rem;
   align-items: center;
   justify-content: center;
-  border: var(--border-width) solid var(--color-border);
+  border: var(--border-width) solid var(--color-control-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-primary);
@@ -149,6 +149,8 @@
   right: 0;
   left: 0;
   display: none;
+  max-height: calc(100dvh - var(--sticky-header-height) - var(--space-3));
+  overflow-y: auto;
   flex-direction: column;
   gap: var(--space-2);
   border: var(--border-width) solid var(--color-border);
@@ -174,7 +176,7 @@
 
 .nav-link:hover {
   background: var(--color-teal-tint);
-  color: var(--color-teal);
+  color: var(--color-accent-text);
 }
 
 .nav-link.is-active {
@@ -204,34 +206,36 @@
 }
 
 .button-primary {
+  border-color: var(--color-primary-dark);
   background: var(--color-cta);
-  color: var(--color-surface);
+  color: var(--color-text);
 }
 
 .button-primary:hover {
   background: var(--color-cta);
-  color: var(--color-surface);
+  color: var(--color-text);
 }
 
 .button-secondary {
-  border: 2px solid var(--color-teal);
+  border: 2px solid var(--color-accent-text);
   background: transparent;
-  color: var(--color-teal);
+  color: var(--color-accent-text);
 }
 
 .button-secondary:hover {
-  background: var(--color-teal);
+  background: var(--color-accent-text);
   color: var(--color-surface);
 }
 
 .button-accent {
+  border-color: var(--color-primary-dark);
   background: var(--color-cta);
-  color: var(--color-surface);
+  color: var(--color-text);
 }
 
 .button-accent:hover {
   background: var(--color-cta);
-  color: var(--color-surface);
+  color: var(--color-text);
 }
 
 .nav-cta {
@@ -314,7 +318,7 @@
   justify-content: center;
   border-radius: 50%;
   background: var(--color-cta-soft);
-  color: var(--color-cta);
+  color: var(--color-primary-dark);
   font-weight: 900;
 }
 
@@ -342,6 +346,10 @@
   font-weight: 800;
   padding: var(--space-4);
   text-align: left;
+}
+
+.accordion-trigger:focus-visible {
+  outline-offset: -4px;
 }
 
 .accordion-icon {
@@ -380,6 +388,17 @@
 .cta-banner h2,
 .cta-banner p {
   color: var(--color-surface);
+}
+
+.cta-banner .button-secondary {
+  border-color: var(--color-surface);
+  color: var(--color-surface);
+}
+
+.top-bar :focus-visible,
+.cta-banner :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--color-surface);
 }
 
 .service-detail {
@@ -447,7 +466,7 @@
 .field input,
 .field textarea {
   width: 100%;
-  border: var(--border-width) solid var(--color-border);
+  border: var(--border-width) solid var(--color-control-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
@@ -548,7 +567,7 @@
   margin-bottom: 0;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .top-bar {
     font-size: var(--font-size-base);
   }
@@ -560,6 +579,7 @@
 
   .top-bar-group {
     width: auto;
+    flex-wrap: nowrap;
     justify-content: flex-start;
     gap: var(--space-2) var(--space-5);
   }
@@ -586,6 +606,8 @@
   .nav-links {
     position: static;
     display: flex;
+    max-height: none;
+    overflow: visible;
     flex-direction: row;
     align-items: center;
     border: 0;
@@ -597,7 +619,9 @@
   .nav-link {
     padding: var(--space-3) var(--space-4);
   }
+}
 
+@media (min-width: 48rem) {
   .footer-grid {
     grid-template-columns: minmax(16rem, 1.4fr) minmax(10rem, 0.8fr) minmax(13rem, 1fr);
   }

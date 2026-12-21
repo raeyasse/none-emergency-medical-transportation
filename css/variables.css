@@ -16,14 +16,16 @@
   --color-primary-soft: var(--color-teal-tint);
   --color-utility-bar: var(--color-navy);
   --color-accent: var(--color-teal);
+  --color-accent-text: #16677E;
   --color-accent-soft: var(--color-amber);
   --color-cta: var(--color-amber);
   --color-cta-soft: var(--color-amber-tint);
   --color-text: #0D2A50;
-  --color-muted: #587099;
+  --color-muted: #50688F;
   --color-text-muted: var(--color-muted);
   --color-border: var(--color-teal-border);
-  --color-focus: var(--color-amber);
+  --color-focus: var(--color-navy);
+  --color-control-border: #587099;
   --color-shadow: rgba(13, 42, 80, 0.12);
   --color-overlay: rgba(27, 75, 138, 0.15);
 
@@ -50,6 +52,7 @@
   --border-width: 0.0625rem;
   --focus-width: 0.1875rem;
   --nav-height: 6rem;
+  --sticky-header-height: 9rem;
 
   --font-size-xs: 0.875rem;
   --font-size-sm: 0.95rem;
