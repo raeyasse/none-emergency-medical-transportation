@@ -35,7 +35,7 @@
 }
 
 .eyebrow {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: var(--font-size-xs);
   font-weight: 800;
   margin-bottom: var(--space-3);
